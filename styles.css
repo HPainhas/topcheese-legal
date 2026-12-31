@@ -806,6 +806,13 @@ p {
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(56px, 8vw, 96px);
 }
+.features .section-head {
+  margin-bottom: 88px;
+}
+.bento-phones,
+.bento-pair {
+  display: contents;
+}
 .card {
   position: relative;
   isolation: isolate;
@@ -1495,7 +1502,7 @@ p {
   .card-live .shot-plain,
   .card-lineup .shot-plain,
   .card-form .shot-plain {
-    max-width: 420px;
+    max-width: 300px;
     margin-inline: auto;
   }
 }
@@ -1531,7 +1538,17 @@ p {
     gap: clamp(28px, 5vw, 56px);
     align-items: center;
   }
-  .bento .card:nth-child(even) .card-copy {
+  .features .section-head {
+    margin-bottom: 104px;
+  }
+  .bento {
+    gap: 40px;
+  }
+  .bento .card-live,
+  .bento .card-lineup {
+    margin-bottom: 24px;
+  }
+  .bento .card.card-flip .card-copy {
     order: 2;
   }
   .bento .card-players {
@@ -1780,12 +1797,103 @@ p {
     max-width: 300px;
   }
 
+  .features .section-head {
+    margin-bottom: 128px;
+  }
+  .bento {
+    gap: 96px;
+  }
+  .bento-phones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px clamp(24px, 3.2vw, 40px);
+    align-items: stretch;
+  }
+  .bento-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px clamp(36px, 5vw, 72px);
+    align-items: stretch;
+  }
   .bento .card {
     grid-template-columns: minmax(0, 0.88fr) minmax(320px, 1.12fr);
     gap: 64px;
   }
+  .bento-phones .card,
+  .bento-phones .card.card-flip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 28px;
+    height: 100%;
+  }
+  .bento-phones .card-copy,
+  .bento-phones .card.card-flip .card-copy {
+    order: 0;
+    width: 100%;
+  }
+  .bento-phones h3,
+  .bento-phones .card-live h3 {
+    max-width: none;
+    margin-inline: auto;
+    font-size: clamp(1.7rem, 1.2rem + 0.9vw, 2.15rem);
+  }
+  .bento-phones .card-copy p {
+    margin-inline: auto;
+    max-width: 22em;
+  }
+  .bento-phones .card-art {
+    margin-top: auto;
+    padding-block: 8px 0;
+  }
+  .bento-phones .shot-phone {
+    --w: min(292px, calc(100% - 20px));
+  }
+  .bento-pair .card,
+  .bento-pair .card.card-flip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 28px;
+    height: 100%;
+  }
+  .bento-pair .card-copy,
+  .bento-pair .card.card-flip .card-copy {
+    order: 0;
+    width: 100%;
+  }
+  .bento-pair .card-copy {
+    min-height: 8.75rem;
+  }
+  .bento-pair h3 {
+    max-width: none;
+    margin-inline: auto;
+    font-size: clamp(1.7rem, 1.2rem + 0.9vw, 2.15rem);
+  }
+  .bento-pair .card-copy p {
+    margin-inline: auto;
+    max-width: 28em;
+  }
+  .bento-pair .heat-stack,
+  .bento-pair .sslg-art {
+    width: min(100%, 460px);
+  }
+  .bento-pair .sslg-art {
+    min-height: 148px;
+  }
   .bento .card-players {
     grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+  .bento .card-players h3,
+  .bento .card-players .card-copy p {
+    margin-inline: auto;
+  }
+  .bento .card-players .card-art {
+    margin-inline: auto;
   }
   .card-live .card-art,
   .card-lineup .card-art,
@@ -1801,7 +1909,7 @@ p {
   .card-live .shot-phone,
   .card-lineup .shot-phone,
   .card-form .shot-phone {
-    --w: 312px;
+    --w: min(292px, calc(100% - 20px));
   }
   .card-live .shot-plain,
   .card-lineup .shot-plain,
@@ -1812,6 +1920,30 @@ p {
   .card-lineup .shot-phone,
   .card-form .shot-phone {
     display: block;
+  }
+  .bento .card-game,
+  .bento .card-game.card-flip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 32px;
+  }
+  .bento .card-game.card-flip .card-copy {
+    order: 0;
+    width: 100%;
+  }
+  .card-game h3 {
+    max-width: none;
+    margin-inline: auto;
+  }
+  .card-game .card-copy p {
+    margin-inline: auto;
+  }
+  .card-game .card-art {
+    width: min(100%, 560px);
+    max-width: 560px;
+    margin-inline: auto;
   }
   .art-duo {
     height: 560px;
